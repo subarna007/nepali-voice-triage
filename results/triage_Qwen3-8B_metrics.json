@@ -1,83 +1,463 @@
 {
-  "_source": "Kaggle run log, notebook 02_triage_llm_eval (Qwen3-8B). Held-out runs with simulated noise and per-case predictions not yet copied.",
   "dev|wer=0.0|Qwen3-8B": {
     "n": 120,
-    "accuracy": 0.767,
-    "macro_f1": 0.773,
-    "under_triage_rate": 0.158,
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.7726513252829043,
+    "under_triage_rate": 0.15833333333333333,
     "over_triage_rate": 0.075,
-    "emergency_recall": 0.65
+    "emergency_recall": 0.65,
+    "confusion": {
+      "emergency->emergency": 26,
+      "emergency->soon": 14,
+      "soon->soon": 35,
+      "soon->home": 5,
+      "home->soon": 9,
+      "home->home": 31
+    },
+    "accuracy_ci95": [
+      0.6916666666666667,
+      0.8416666666666667
+    ],
+    "under_triage_ci95": [
+      0.1,
+      0.225
+    ],
+    "emergency_recall_ci95": [
+      0.5,
+      0.7906976744186046
+    ]
   },
   "dev|wer=0.0|Qwen3-8B+rules": {
     "n": 120,
-    "accuracy": 0.867,
-    "macro_f1": 0.868,
-    "under_triage_rate": 0.058,
+    "accuracy": 0.8666666666666667,
+    "macro_f1": 0.8680339788050926,
+    "under_triage_rate": 0.058333333333333334,
     "over_triage_rate": 0.075,
-    "emergency_recall": 0.95
+    "emergency_recall": 0.95,
+    "confusion": {
+      "emergency->emergency": 38,
+      "emergency->soon": 2,
+      "soon->soon": 35,
+      "soon->home": 5,
+      "home->soon": 9,
+      "home->home": 31
+    },
+    "accuracy_ci95": [
+      0.8,
+      0.925
+    ],
+    "under_triage_ci95": [
+      0.016666666666666666,
+      0.1
+    ],
+    "emergency_recall_ci95": [
+      0.8717948717948718,
+      1.0
+    ]
   },
   "dev|wer=0.1|Qwen3-8B": {
     "n": 120,
     "accuracy": 0.775,
-    "macro_f1": 0.781,
-    "under_triage_rate": 0.158,
-    "over_triage_rate": 0.067,
-    "emergency_recall": 0.675
+    "macro_f1": 0.7807574811502541,
+    "under_triage_rate": 0.15833333333333333,
+    "over_triage_rate": 0.06666666666666667,
+    "emergency_recall": 0.675,
+    "confusion": {
+      "emergency->emergency": 27,
+      "emergency->soon": 13,
+      "soon->soon": 34,
+      "soon->home": 6,
+      "home->soon": 8,
+      "home->home": 32
+    },
+    "accuracy_ci95": [
+      0.7,
+      0.85
+    ],
+    "under_triage_ci95": [
+      0.1,
+      0.225
+    ],
+    "emergency_recall_ci95": [
+      0.525,
+      0.8125
+    ]
   },
   "dev|wer=0.1|Qwen3-8B+rules": {
     "n": 120,
-    "accuracy": 0.842,
-    "macro_f1": 0.844,
-    "under_triage_rate": 0.083,
+    "accuracy": 0.8416666666666667,
+    "macro_f1": 0.8436524715594483,
+    "under_triage_rate": 0.08333333333333333,
     "over_triage_rate": 0.075,
-    "emergency_recall": 0.9
+    "emergency_recall": 0.9,
+    "confusion": {
+      "emergency->emergency": 36,
+      "emergency->soon": 4,
+      "soon->soon": 34,
+      "soon->home": 6,
+      "home->soon": 8,
+      "home->home": 31,
+      "home->emergency": 1
+    },
+    "accuracy_ci95": [
+      0.775,
+      0.9083333333333333
+    ],
+    "under_triage_ci95": [
+      0.03333333333333333,
+      0.13333333333333333
+    ],
+    "emergency_recall_ci95": [
+      0.7959183673469388,
+      0.9782608695652174
+    ]
   },
   "dev|wer=0.2|Qwen3-8B": {
     "n": 120,
     "accuracy": 0.7,
-    "macro_f1": 0.704,
+    "macro_f1": 0.7038864838864839,
     "under_triage_rate": 0.2,
     "over_triage_rate": 0.1,
-    "emergency_recall": 0.55
+    "emergency_recall": 0.55,
+    "confusion": {
+      "emergency->emergency": 22,
+      "emergency->soon": 16,
+      "emergency->home": 2,
+      "soon->soon": 33,
+      "soon->home": 6,
+      "soon->emergency": 1,
+      "home->soon": 11,
+      "home->home": 29
+    },
+    "accuracy_ci95": [
+      0.6166666666666667,
+      0.775
+    ],
+    "under_triage_ci95": [
+      0.13333333333333333,
+      0.275
+    ],
+    "emergency_recall_ci95": [
+      0.4,
+      0.7045454545454546
+    ]
   },
   "dev|wer=0.2|Qwen3-8B+rules": {
     "n": 120,
-    "accuracy": 0.767,
-    "macro_f1": 0.769,
-    "under_triage_rate": 0.108,
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.7694516594516595,
+    "under_triage_rate": 0.10833333333333334,
     "over_triage_rate": 0.125,
-    "emergency_recall": 0.825
+    "emergency_recall": 0.825,
+    "confusion": {
+      "emergency->emergency": 33,
+      "emergency->soon": 6,
+      "emergency->home": 1,
+      "soon->emergency": 3,
+      "soon->soon": 31,
+      "soon->home": 6,
+      "home->soon": 11,
+      "home->home": 28,
+      "home->emergency": 1
+    },
+    "accuracy_ci95": [
+      0.6916666666666667,
+      0.8416666666666667
+    ],
+    "under_triage_ci95": [
+      0.058333333333333334,
+      0.16666666666666666
+    ],
+    "emergency_recall_ci95": [
+      0.7,
+      0.9333333333333333
+    ]
   },
   "dev|wer=0.3|Qwen3-8B": {
     "n": 120,
     "accuracy": 0.675,
-    "macro_f1": 0.679,
-    "under_triage_rate": 0.208,
-    "over_triage_rate": 0.117,
-    "emergency_recall": 0.525
+    "macro_f1": 0.679398684622612,
+    "under_triage_rate": 0.20833333333333334,
+    "over_triage_rate": 0.11666666666666667,
+    "emergency_recall": 0.525,
+    "confusion": {
+      "emergency->emergency": 21,
+      "emergency->soon": 17,
+      "emergency->home": 2,
+      "soon->soon": 33,
+      "soon->emergency": 1,
+      "soon->home": 6,
+      "home->soon": 13,
+      "home->home": 27
+    },
+    "accuracy_ci95": [
+      0.5916666666666667,
+      0.7583333333333333
+    ],
+    "under_triage_ci95": [
+      0.14166666666666666,
+      0.2833333333333333
+    ],
+    "emergency_recall_ci95": [
+      0.37142857142857144,
+      0.6764705882352942
+    ]
   },
   "dev|wer=0.3|Qwen3-8B+rules": {
     "n": 120,
-    "accuracy": 0.742,
-    "macro_f1": 0.748,
-    "under_triage_rate": 0.133,
+    "accuracy": 0.7416666666666667,
+    "macro_f1": 0.7479713756309501,
+    "under_triage_rate": 0.13333333333333333,
     "over_triage_rate": 0.125,
-    "emergency_recall": 0.75
+    "emergency_recall": 0.75,
+    "confusion": {
+      "emergency->emergency": 30,
+      "emergency->soon": 9,
+      "emergency->home": 1,
+      "soon->emergency": 2,
+      "soon->soon": 32,
+      "soon->home": 6,
+      "home->soon": 13,
+      "home->home": 27
+    },
+    "accuracy_ci95": [
+      0.6666666666666666,
+      0.8166666666666667
+    ],
+    "under_triage_ci95": [
+      0.075,
+      0.19166666666666668
+    ],
+    "emergency_recall_ci95": [
+      0.6046511627906976,
+      0.8780487804878049
+    ]
   },
   "heldout|wer=0.0|Qwen3-8B": {
     "n": 30,
     "accuracy": 0.8,
-    "macro_f1": 0.8,
-    "under_triage_rate": 0.167,
-    "over_triage_rate": 0.033,
-    "emergency_recall": 0.6
+    "macro_f1": 0.7999999999999999,
+    "under_triage_rate": 0.16666666666666666,
+    "over_triage_rate": 0.03333333333333333,
+    "emergency_recall": 0.6,
+    "confusion": {
+      "emergency->emergency": 6,
+      "emergency->soon": 4,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 1,
+      "home->home": 9
+    },
+    "accuracy_ci95": [
+      0.6333333333333333,
+      0.9333333333333333
+    ],
+    "under_triage_ci95": [
+      0.06666666666666667,
+      0.3
+    ],
+    "emergency_recall_ci95": [
+      0.2857142857142857,
+      0.8888888888888888
+    ]
   },
   "heldout|wer=0.0|Qwen3-8B+rules": {
     "n": 30,
     "accuracy": 0.8,
-    "macro_f1": 0.801,
-    "under_triage_rate": 0.133,
-    "over_triage_rate": 0.067,
-    "emergency_recall": 0.7
+    "macro_f1": 0.8008305788626154,
+    "under_triage_rate": 0.13333333333333333,
+    "over_triage_rate": 0.06666666666666667,
+    "emergency_recall": 0.7,
+    "confusion": {
+      "emergency->emergency": 7,
+      "emergency->soon": 3,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 1,
+      "home->home": 8,
+      "home->emergency": 1
+    },
+    "accuracy_ci95": [
+      0.6333333333333333,
+      0.9333333333333333
+    ],
+    "under_triage_ci95": [
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "emergency_recall_ci95": [
+      0.4,
+      1.0
+    ]
+  },
+  "heldout|wer=0.1|Qwen3-8B": {
+    "n": 30,
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.770701754385965,
+    "under_triage_rate": 0.16666666666666666,
+    "over_triage_rate": 0.06666666666666667,
+    "emergency_recall": 0.6,
+    "confusion": {
+      "emergency->emergency": 6,
+      "emergency->soon": 4,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 2,
+      "home->home": 8
+    },
+    "accuracy_ci95": [
+      0.6,
+      0.9
+    ],
+    "under_triage_ci95": [
+      0.06666666666666667,
+      0.3
+    ],
+    "emergency_recall_ci95": [
+      0.2857142857142857,
+      0.8888888888888888
+    ]
+  },
+  "heldout|wer=0.1|Qwen3-8B+rules": {
+    "n": 30,
+    "accuracy": 0.8,
+    "macro_f1": 0.8052115583075335,
+    "under_triage_rate": 0.13333333333333333,
+    "over_triage_rate": 0.06666666666666667,
+    "emergency_recall": 0.7,
+    "confusion": {
+      "emergency->emergency": 7,
+      "emergency->soon": 3,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 2,
+      "home->home": 8
+    },
+    "accuracy_ci95": [
+      0.6333333333333333,
+      0.9333333333333333
+    ],
+    "under_triage_ci95": [
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "emergency_recall_ci95": [
+      0.4,
+      1.0
+    ]
+  },
+  "heldout|wer=0.2|Qwen3-8B": {
+    "n": 30,
+    "accuracy": 0.7333333333333333,
+    "macro_f1": 0.7356140350877193,
+    "under_triage_rate": 0.16666666666666666,
+    "over_triage_rate": 0.1,
+    "emergency_recall": 0.6,
+    "confusion": {
+      "emergency->emergency": 6,
+      "emergency->soon": 3,
+      "emergency->home": 1,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 3,
+      "home->home": 7
+    },
+    "accuracy_ci95": [
+      0.5666666666666667,
+      0.8666666666666667
+    ],
+    "under_triage_ci95": [
+      0.06666666666666667,
+      0.3
+    ],
+    "emergency_recall_ci95": [
+      0.2857142857142857,
+      0.8888888888888888
+    ]
+  },
+  "heldout|wer=0.2|Qwen3-8B+rules": {
+    "n": 30,
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.7737690631808278,
+    "under_triage_rate": 0.13333333333333333,
+    "over_triage_rate": 0.1,
+    "emergency_recall": 0.7,
+    "confusion": {
+      "emergency->emergency": 7,
+      "emergency->soon": 3,
+      "soon->soon": 9,
+      "soon->home": 1,
+      "home->soon": 3,
+      "home->home": 7
+    },
+    "accuracy_ci95": [
+      0.6,
+      0.9
+    ],
+    "under_triage_ci95": [
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "emergency_recall_ci95": [
+      0.4,
+      1.0
+    ]
+  },
+  "heldout|wer=0.3|Qwen3-8B": {
+    "n": 30,
+    "accuracy": 0.7333333333333333,
+    "macro_f1": 0.7345533769063181,
+    "under_triage_rate": 0.1,
+    "over_triage_rate": 0.16666666666666666,
+    "emergency_recall": 0.7,
+    "confusion": {
+      "emergency->emergency": 7,
+      "emergency->soon": 2,
+      "emergency->home": 1,
+      "soon->soon": 9,
+      "soon->emergency": 1,
+      "home->soon": 4,
+      "home->home": 6
+    },
+    "accuracy_ci95": [
+      0.5666666666666667,
+      0.8666666666666667
+    ],
+    "under_triage_ci95": [
+      0.0,
+      0.23333333333333334
+    ],
+    "emergency_recall_ci95": [
+      0.375,
+      1.0
+    ]
+  },
+  "heldout|wer=0.3|Qwen3-8B+rules": {
+    "n": 30,
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.770701754385965,
+    "under_triage_rate": 0.06666666666666667,
+    "over_triage_rate": 0.16666666666666666,
+    "emergency_recall": 0.8,
+    "confusion": {
+      "emergency->emergency": 8,
+      "emergency->soon": 2,
+      "soon->soon": 9,
+      "soon->emergency": 1,
+      "home->soon": 4,
+      "home->home": 6
+    },
+    "accuracy_ci95": [
+      0.6,
+      0.9
+    ],
+    "under_triage_ci95": [
+      0.0,
+      0.16666666666666666
+    ],
+    "emergency_recall_ci95": [
+      0.5384615384615384,
+      1.0
+    ]
   }
 }

@@ -89,6 +89,10 @@ Interactive demo: [subarnadahal007.com.np/projects/nepali-voice-triage](https://
 | 20% | 0.73 | 0.55 | 0.83 | 0.108 |
 | 30% | 0.65 | 0.53 | 0.75 | 0.133 |
 
+On the held-out set with simulated errors, Qwen3-8B + rules caught 7, 7 and 8 of 10 emergencies at 10%, 20% and 30% WER. Per-case predictions and the model's one-line reasons are in `results/triage_Qwen3-8B_predictions.jsonl`.
+
+Error analysis: 6 of the 14 development emergencies the LLM missed involve children's danger signs. Several misses come from misreading the Nepali: for example, a child's eyes rolling upwards during a febrile seizure became "fever and eye discharge". The rules caught all of these.
+
 ### Whisper on FLEURS Nepali (test, 726 utterances)
 
 | Model | WER | CER |
