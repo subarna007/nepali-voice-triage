@@ -1,0 +1,83 @@
+{
+  "_source": "Kaggle run log, notebook 02_triage_llm_eval (Qwen3-8B). Held-out runs with simulated noise and per-case predictions not yet copied.",
+  "dev|wer=0.0|Qwen3-8B": {
+    "n": 120,
+    "accuracy": 0.767,
+    "macro_f1": 0.773,
+    "under_triage_rate": 0.158,
+    "over_triage_rate": 0.075,
+    "emergency_recall": 0.65
+  },
+  "dev|wer=0.0|Qwen3-8B+rules": {
+    "n": 120,
+    "accuracy": 0.867,
+    "macro_f1": 0.868,
+    "under_triage_rate": 0.058,
+    "over_triage_rate": 0.075,
+    "emergency_recall": 0.95
+  },
+  "dev|wer=0.1|Qwen3-8B": {
+    "n": 120,
+    "accuracy": 0.775,
+    "macro_f1": 0.781,
+    "under_triage_rate": 0.158,
+    "over_triage_rate": 0.067,
+    "emergency_recall": 0.675
+  },
+  "dev|wer=0.1|Qwen3-8B+rules": {
+    "n": 120,
+    "accuracy": 0.842,
+    "macro_f1": 0.844,
+    "under_triage_rate": 0.083,
+    "over_triage_rate": 0.075,
+    "emergency_recall": 0.9
+  },
+  "dev|wer=0.2|Qwen3-8B": {
+    "n": 120,
+    "accuracy": 0.7,
+    "macro_f1": 0.704,
+    "under_triage_rate": 0.2,
+    "over_triage_rate": 0.1,
+    "emergency_recall": 0.55
+  },
+  "dev|wer=0.2|Qwen3-8B+rules": {
+    "n": 120,
+    "accuracy": 0.767,
+    "macro_f1": 0.769,
+    "under_triage_rate": 0.108,
+    "over_triage_rate": 0.125,
+    "emergency_recall": 0.825
+  },
+  "dev|wer=0.3|Qwen3-8B": {
+    "n": 120,
+    "accuracy": 0.675,
+    "macro_f1": 0.679,
+    "under_triage_rate": 0.208,
+    "over_triage_rate": 0.117,
+    "emergency_recall": 0.525
+  },
+  "dev|wer=0.3|Qwen3-8B+rules": {
+    "n": 120,
+    "accuracy": 0.742,
+    "macro_f1": 0.748,
+    "under_triage_rate": 0.133,
+    "over_triage_rate": 0.125,
+    "emergency_recall": 0.75
+  },
+  "heldout|wer=0.0|Qwen3-8B": {
+    "n": 30,
+    "accuracy": 0.8,
+    "macro_f1": 0.8,
+    "under_triage_rate": 0.167,
+    "over_triage_rate": 0.033,
+    "emergency_recall": 0.6
+  },
+  "heldout|wer=0.0|Qwen3-8B+rules": {
+    "n": 30,
+    "accuracy": 0.8,
+    "macro_f1": 0.801,
+    "under_triage_rate": 0.133,
+    "over_triage_rate": 0.067,
+    "emergency_recall": 0.7
+  }
+}

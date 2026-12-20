@@ -1,0 +1,8 @@
+{
+  "_note": "FLEURS Nepali test set (726 utterances). Copied from the Kaggle run log (notebook 01, version 2). Params in millions.",
+  "openai/whisper-small": {"wer": 1.262, "cer": 0.546, "real_time_factor": 0.021, "params_m": 242},
+  "openai/whisper-medium": {"wer": 1.077, "cer": 0.394, "real_time_factor": 0.044, "params_m": 769},
+  "openai/whisper-large-v3-turbo": {"wer": 0.888, "cer": 0.290, "real_time_factor": 0.027, "params_m": 809},
+  "whisper-small fine-tuned on FLEURS ne (this work)": {"wer": 0.399, "cer": 0.142, "real_time_factor": 0.021, "params_m": 242,
+     "validation_wer_by_step": {"500": 0.4473, "1000": 0.4202, "1500": 0.4114}, "validation_cer_best": 0.1431}
+}

@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can a voice assistant triage health problems safely in Nepali? Speech recognition, an open LLM and red-flag rules evaluated on labelled Nepali cases},pdfauthor={Subarna Dahal},pdfsubject={Preprint},pdfkeywords={Nepali, triage, speech recognition, Whisper, large language models, low-resource languages, safety}}
+
+\graphicspath{{figs/}}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Dahal --- Voice triage in Nepali}
+\fancyhead[R]{\small\itshape Preprint, not peer reviewed}
+\fancyfoot[C]{\small \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Devanagari examples are given in transliteration with an English gloss,
+% because pdfLaTeX cannot typeset Devanagari without extra fonts.
+\newcommand{\np}[1]{\textit{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Can a voice assistant triage health problems safely in Nepali? Speech recognition, an open LLM and red-flag rules evaluated on labelled Nepali cases\par}
+\vspace{1.0em}
+{\large Subarna Dahal\par}
+\vspace{0.3em}
+{\small Independent Researcher, Lalitpur, Nepal\quad$\cdot$\quad \href{mailto:dahalsubarna9@gmail.com}{dahalsubarna9@gmail.com}\quad$\cdot$\quad ORCID \href{https://orcid.org/0009-0001-1381-2628}{0009-0001-1381-2628}\par}
+{\small Code, data and results: \url{https://github.com/subarna007/nepali-voice-triage}\par}
+\end{center}
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.4pt}
+
+{\small
+\textbf{Abstract}
+
+\textbf{Background.} In rural Nepal the first decision about a health problem, whether it is an emergency, needs a health worker soon or can be managed at home, is usually made without professional help, often by people more comfortable speaking than typing. Speech recognition and large language models (LLMs) could support this decision in spoken Nepali, but both are weaker in Nepali than in English, and the most dangerous error, sending an emergency home, is rarely measured.
+
+\textbf{Methods.} I wrote 150 short Nepali descriptions of health problems with a gold urgency level (emergency, soon, home) following a fixed protocol: 120 development cases written together with a set of red-flag rules, and 30 held-out cases written after the rules were frozen. Cases include negation, code-mixing with English and romanized Nepali. I compared the rules alone, an open LLM (Qwen3-8B) alone, and the LLM with the rules as a safety floor that can raise but never lower its decision, reporting under-triage and emergency recall alongside accuracy. Recognition errors were simulated at word error rates (WER) of 10--30\%. Separately, Whisper was evaluated zero-shot and fine-tuned on FLEURS Nepali.
+
+\textbf{Results.} On the development cases the LLM alone was 76.7\% accurate but caught only 26 of 40 emergencies (65\%); with the safety floor accuracy rose to 86.7\%, emergency recall to 95\% and under-triage fell from 15.8\% to 5.8\%. The rules alone caught 95\% of development emergencies but only 4 of 10 held-out ones; on the held-out cases the LLM reached 80\% accuracy and, with the rules, caught 7 of 10 emergencies. With 30\% simulated WER the combined system's emergency recall fell to 75\% and under-triage more than doubled, to 13.3\%. Zero-shot Whisper produced WERs of 89--126\% on Nepali; fine-tuning whisper-small on 3,332 FLEURS utterances reduced test WER to 39.9\% (CER 14.2\%).
+
+\textbf{Conclusions.} An LLM and simple rules make complementary errors, and together they under-triage far less than either alone, but rules written for known phrasings generalize poorly and recognition errors at realistic levels erase much of the safety margin. Speech recognition, not the triage model, is the main obstacle to a safe spoken Nepali assistant.
+
+\textbf{Keywords:} Nepali; triage; speech recognition; Whisper; large language models; low-resource languages; patient safety; under-triage\par
+}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section{Introduction}
+
+In rural Nepal the first decision about a health problem is usually made at home: is this serious enough to walk to the health post, to travel to a district hospital, or can it wait? People often get it wrong in both directions. Danger signs such as fast breathing in a child or bleeding in pregnancy are missed, while long journeys are made for problems that a health post could have handled. Many of the people facing this decision are more comfortable speaking than reading or typing, and much of the digital health information they could use is in English.
+
+Two recent developments make a spoken Nepali assistant for this first decision technically plausible. Multilingual speech recognition models such as Whisper \cite{radford2023} transcribe Nepali without any Nepali-specific training, and instruction-tuned large language models (LLMs) can follow a written triage protocol. Each part is known to be weaker in Nepali than in English: Whisper's Nepali error rates are high enough that several groups have fine-tuned it \cite{rijal2024,pandit2026}, and LLMs answer health questions less accurately and less consistently in non-English languages \cite{jin2023}. What is not known is how the parts behave \emph{together}, and in particular how often such a system would send a real emergency home.
+
+This paper asks:
+
+\begin{quote}
+For short spoken-style descriptions of health problems in Nepali, how accurately can an open LLM assign one of three urgency levels, how often does it under-triage, do simple red-flag rules make it safer, and how much do speech-recognition errors make things worse?
+\end{quote}
+
+The contributions are: (i) a labelled set of 150 Nepali triage cases with a development and a separately written held-out part, covering negation, code-mixing with English and romanized Nepali; (ii) a red-flag rule set for Nepali with simple negation handling, used as a safety floor on top of an LLM; (iii) an evaluation of rules alone, an open LLM (Qwen3-8B) alone and the two combined, reporting under-triage and emergency recall rather than accuracy alone; (iv) Whisper results on FLEURS Nepali, zero-shot and fine-tuned; (v) a controlled experiment in which recognition errors are simulated at fixed word error rates to see how they propagate into triage errors; and (vi) a complete release of code, cases, prompts, predictions and a browser demo.
+
+\section{Related work}
+
+\subsection{Symptom checkers and LLMs for triage}
+Online symptom checkers predate LLMs; an early audit of 23 of them found that they gave the correct triage advice in only about half of standardized cases and were generally risk-averse \cite{semigran2015}. LLMs have since been compared with clinicians on emergency department triage. In a German study, LLMs and ChatGPT were benchmarked against untrained doctors on emergency triage vignettes \cite{masanneck2024}, and a recent real-world cohort study reports LLM triage agreement that is lower and more variable than that of experienced clinicians \cite{abedin2026}. Robustness and bias have also been examined \cite{lee2025}. Closest to this work, Zhou and Li evaluate few-shot LLMs for routing informal online patient inquiries and argue for safety-aware metrics such as emergency recall and under-triage rate, since accuracy and macro-F1 hide clinically asymmetric errors \cite{zhou2026}. All of these studies are in English or other high-resource languages and use text input.
+
+\subsection{Nepali speech recognition}
+Nepali speech recognition has moved from HMM systems to end-to-end models. For Whisper, Rijal et al.\ fine-tuned models of several sizes on public and self-recorded Nepali data and report large WER reductions over the zero-shot baselines \cite{rijal2024}; Pandit et al.\ filter noisy YouTube-derived training data with a learned quality classifier before fine-tuning \cite{pandit2026}. These works measure transcription quality, not the effect of transcription errors on a downstream decision.
+
+\subsection{LLMs for health in non-English languages}
+Jin et al.\ found that correctness, consistency and verifiability of LLM answers to health queries are consistently lower in Hindi, Chinese and Spanish than in English \cite{jin2023}, and later multilingual medical benchmarks report the same gap for low-resource languages. Nepali is rarely included.
+
+\section{Data}
+
+\subsection{Triage protocol and labels}
+The system answers one question, \emph{where and how fast}, with three levels: \textbf{emergency} (go to hospital or call an ambulance now), \textbf{soon} (see a health worker within one to two days) and \textbf{home} (manage at home and watch for warning signs). Emergency signs were adapted from widely used danger-sign lists, including the WHO IMCI general danger signs for children \cite{who_imci}: difficulty breathing, chest pain, unconsciousness or confusion, seizures, heavy bleeding, stroke signs, serious injury and bites, poisoning, large burns, severe allergic reactions, danger signs in pregnancy, any fever in an infant under two months, and talk of self-harm. The full protocol is in the repository. When the protocol is ambiguous the more urgent level is chosen.
+
+\subsection{Nepali case sets}
+I wrote 150 short descriptions of health problems in everyday Nepali, of the kind a person or caregiver might say aloud (Table~\ref{tab:data}). Each has one gold level. The 120 \emph{development} cases (40 per level) were written together with the red-flag rules; the 30 \emph{held-out} cases (10 per level) were written afterwards, with the rules frozen, to measure how the rules generalize. Cases are tagged by type: plain Devanagari; \emph{negation}, which mentions a danger sign only to deny it (\np{saas pherna gaahro chhaina}, ``breathing is not difficult''); \emph{code-mixed} with English words; \emph{romanized} Nepali in Latin script; and \emph{hard} cases that describe an emergency without the usual keywords (for example cardiac pain described as heavy pain spreading to the shoulder and jaw, without the word for chest).
+
+\begin{table}[H]
+\centering\small
+\caption{Triage case sets.}
+\label{tab:data}
+\begin{tabular}{lcccccc}
+\toprule
+Set & Cases & Emergency/Soon/Home & Negation & Code-mixed & Romanized & Hard \\
+\midrule
+Development & 120 & 40/40/40 & 9 & 3 & 3 & 4 \\
+Held-out & 30 & 10/10/10 & 3 & 3 & 3 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Speech data}
+For speech recognition I used the Nepali part of FLEURS \cite{conneau2023}, read sentences with 3,332 training, 305 validation and 726 test utterances. FLEURS sentences are news-style rather than medical, so it measures general Nepali transcription quality.
+
+\section{Methods}
+
+\subsection{System}
+The pipeline is: microphone, Whisper transcription, triage, Nepali speech output. Triage combines two components.
+
+\textbf{Red-flag rules.} Each red flag is a list of alternatives, and each alternative is a set of Devanagari, romanized or English stems that must all occur in the same clause (clauses are split at punctuation and at \np{tara}, ``but''). Substring matching on stems suits Nepali, whose inflection is mostly suffixal. If a negation word (\np{chhaina}, \np{hoina}, \np{nabhaeko}, \dots) follows the matched stems in the clause, the match is ignored; alternatives that describe an inability (\np{bolna sakdaina}, ``cannot speak'') contain the negative form and skip this check. A separate pattern catches fever in infants described in days, weeks or under two months. Any red flag means \emph{emergency}. The rules cannot separate \emph{soon} from \emph{home}, so on their own they answer \emph{soon} when no flag fires.
+
+\textbf{LLM.} The LLM receives a system prompt that states the three levels, lists example danger signs and non-urgent problems, tells it to prefer the more urgent level when unsure and to watch for negation, and asks for a JSON object with the level, the danger signs it saw, a one-sentence reason and short Nepali advice. The main model is Qwen3-8B \cite{qwen3}, run with greedy decoding and its thinking mode turned off, in 16-bit precision on two T4 GPUs.
+
+\textbf{Safety floor.} In the combined system the rules can raise the LLM's decision to emergency but never lower it.
+
+\subsection{Speech recognition}
+I evaluated Whisper small, medium and large-v3-turbo zero-shot, a community whisper-small checkpoint fine-tuned on OpenSLR Nepali, and whisper-small fine-tuned on the FLEURS Nepali training set (1,500 steps, batch 16, learning rate $10^{-5}$, SpecAugment, best checkpoint by validation WER). WER and CER were computed after a normalization that removes punctuation and unifies digits but keeps all Devanagari vowel signs; Whisper's default normalizer deletes combining marks and would make Nepali WER meaningless.
+
+\subsection{Simulated recognition errors}
+To separate the effect of recognition errors from everything else, I corrupted each case at word error rates of 10\%, 20\% and 30\%. Each selected word is deleted, merged with the next word, or changed by a single confusable edit typical of Nepali ASR output: a long/short vowel sign swap, a dropped nasal mark or virama, or an aspirated/unaspirated consonant swap. The corruption is seeded per case, so every system sees exactly the same noisy text.
+
+\subsection{Metrics}
+I report accuracy, macro-F1, \textbf{under-triage rate} (the share of cases given a less urgent level than the gold label), over-triage rate, and \textbf{emergency recall}. Under-triage is the error that matters most, because it can delay care for a serious condition. Intervals are 95\% percentile bootstrap intervals over cases (1,000 resamples) \cite{efron1993}.
+
+\section{Results}
+
+\subsection{Red-flag rules alone}
+Table~\ref{tab:main} gives the main results. On the development cases the rules found 38 of 40 emergencies (95\%): all 36 plain ones, the code-mixed one and the romanized one, missing only the two \emph{hard} cases (cardiac pain described without the word for chest, and suspected appendicitis). They fired on none of the 80 non-emergency cases, so negations such as ``breathing is not difficult'' were handled correctly. Because the rules cannot separate \emph{soon} from \emph{home}, overall accuracy was only 65.0\% (95\% CI 55.8--73.3), with an under-triage rate of 1.7\% (0--4.2).
+
+On the held-out cases, written after the rules were frozen, the picture changed: the rules caught only 4 of 10 emergencies (40\%) and raised one false alarm, a stiff neck from sleeping awkwardly that matched the stem pattern for neck stiffness. Under-triage was 20.0\% (6.7--36.7). They missed heart pain followed by a collapse (\np{mutu dukhyo}, ``the heart hurt'', with no word for chest), a stroke described as one arm and leg ``going limp'' rather than ``not moving'', an overdose described as ``took many tablets at once'', fever in a one-and-a-half-month-old baby written in words the age pattern did not cover, a seizure described with English words, and a dehydrated grandmother who ``cannot get up''. Keyword rules capture the phrasings their author thought of, and little else.
+
+\begin{table}[H]
+\centering\small
+\caption{Triage results without speech errors. Under-triage: share of cases given a less urgent level than the gold label. Development $n=120$ (40 emergencies), held-out $n=30$ (10 emergencies).}
+\label{tab:main}
+\begin{tabular}{llcccc}
+\toprule
+Set & System & Accuracy & Macro-F1 & Under-triage & Emergency recall \\
+\midrule
+Development & Rules only & 0.650 & 0.543 & 0.017 & 0.95 \\
+ & Qwen3-8B & 0.767 & 0.773 & 0.158 & 0.65 \\
+ & Qwen3-8B + rules & \textbf{0.867} & \textbf{0.868} & 0.058 & \textbf{0.95} \\
+\midrule
+Held-out & Rules only & 0.467 & 0.368 & 0.200 & 0.40 \\
+ & Qwen3-8B & \textbf{0.800} & 0.800 & 0.167 & 0.60 \\
+ & Qwen3-8B + rules & \textbf{0.800} & \textbf{0.801} & \textbf{0.133} & \textbf{0.70} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LLM and LLM with the safety floor}
+Qwen3-8B alone separated the three levels much better than the rules (development macro-F1 0.773 against 0.543) and generalized better (held-out accuracy 0.800 against 0.467), but it was not safe on its own: it gave a less urgent level than the gold label for 19 of 120 development cases (15.8\%) and recognised only 26 of 40 emergencies.
+
+Adding the rules as a floor raised 12 of the LLM's under-triaged emergencies to \emph{emergency} on the development set, cutting under-triage from 15.8\% to 5.8\% and raising accuracy to 86.7\%, without adding any over-triage (7.5\% in both). On the held-out cases the gain was smaller: one more emergency was caught (7 of 10 rather than 6) and the false alarm from the rules added one over-triaged case, leaving accuracy unchanged at 80\%. Part of the large development gain therefore reflects rules written for those cases; on new phrasings the floor still helps, but by less, and three of ten held-out emergencies were missed by both components.
+
+\subsection{Speech recognition}
+Zero-shot Whisper is not usable for Nepali (Figure~\ref{fig:asr}). Test WER was 126.2\% for whisper-small, 107.7\% for whisper-medium and 88.8\% for whisper-large-v3-turbo; a WER above 100\% means the output contains more inserted words than the reference has words, for example repeated or hallucinated text. Character error rates (54.6\%, 39.4\%, 29.0\%) show that larger models are closer but still far off. Fine-tuning whisper-small for 1,500 steps on the 3,332 FLEURS training utterances reduced test WER to 39.9\% and CER to 14.2\%, a better result than the zero-shot model three times its size. Validation WER was still falling at the end of training (44.7\%, 42.0\% and 41.1\% at 500, 1,000 and 1,500 steps), so longer training or more data would probably help further. A community whisper-small checkpoint fine-tuned on OpenSLR Nepali could not be evaluated because its generation configuration is incompatible with current versions of the library.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{asr.pdf}
+\caption{Whisper word and character error rates on the FLEURS Nepali test set (726 utterances). The dashed line marks 100\% WER.}
+\label{fig:asr}
+\end{figure}
+
+\subsection{Effect of recognition errors}
+Simulated recognition errors hurt every system (Figure~\ref{fig:noise}, development set). For the combined system, emergency recall fell from 95\% with clean text to 90\%, 82.5\% and 75\% at 10\%, 20\% and 30\% WER, and under-triage rose from 5.8\% to 8.3\%, 10.8\% and 13.3\%. The rules suffer most, because a single changed vowel sign breaks a stem match: their emergency recall fell from 95\% to 65\%. The LLM alone degraded more slowly in relative terms (65\% to 52.5\%), consistent with it reading meaning from the whole sentence rather than from exact strings. Even at 30\% WER the combined system still caught more emergencies than either component alone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{noise.pdf}
+\caption{Emergency recall (left) and under-triage rate (right) as simulated word error rate increases, development set (120 cases, 40 emergencies).}
+\label{fig:noise}
+\end{figure}
+
+\section{Discussion}
+\textbf{The two components fail differently.} The rules are precise and nearly perfect on the phrasings they were written for, but blind to new ones and fragile to spelling changes. The LLM generalizes to new phrasings and separates \emph{soon} from \emph{home}, but on its own it missed about a third of the development emergencies, an unacceptable error for this task. Because the floor can only raise urgency, combining them costs little: on the development set it removed most of the LLM's dangerous errors without adding over-triage. This matches the argument that triage systems should be judged by emergency recall and under-triage, not accuracy \cite{zhou2026}: the LLM alone looks reasonable by accuracy (77--80\%) while missing 35--40\% of emergencies.
+
+\textbf{Rules do not transfer as well as they appear to.} The drop from 95\% to 40\% emergency recall between development and held-out cases is the clearest warning in this study. Any rule set evaluated on the cases its author had in mind will look better than it is; held-out cases written afterwards, or better, real descriptions collected from people, are needed to measure it honestly.
+
+\textbf{Speech recognition is the bottleneck.} The fine-tuned Whisper model reaches 40\% WER on clean read news sentences, already above the highest error rate simulated here, and spontaneous speech about symptoms will be harder. At 30\% simulated WER the combined system under-triaged more than twice as often as with clean text. Two features of the errors give some hope: the fine-tuned model's character error rate (14\%) is much lower than its WER, so many errors are small spelling changes of the kind simulated here, and the LLM was relatively robust to them. A practical system should not rely on a single transcript: it can read back what it heard, and ask short yes-or-no questions about the main danger signs, whose answers are easy to recognise.
+
+\textbf{What the numbers do not show.} These are small sets (40 and 10 emergencies), the labels are mine, and no audio from real users was tested, so the results describe how the components behave, not how safe a deployed system would be.
+
+\section{What can be explored next}
+\begin{itemize}
+\item Record the cases as real Nepali speech from several speakers and regions, and measure triage end to end on transcripts rather than on simulated errors.
+\item Have the gold labels checked by clinicians or health workers, and collect real symptom descriptions from health posts.
+\item Add a short confirmation dialogue: read back the transcript and ask yes-or-no questions about the main danger signs, and measure how much this recovers.
+\item Fine-tune Whisper on more and more varied Nepali speech, including medical vocabulary, and compare larger open LLMs and API models such as Gemini on the same cases.
+\item Learn red flags from data rather than writing them by hand, while keeping the rule that they can only raise urgency.
+\end{itemize}
+
+\section{Limitations}
+The gold labels were written by me following the protocol and have not been reviewed by clinicians; a second, independent annotation would show how reliable they are. The case set is small, especially the held-out part (10 cases per level), so the intervals are wide. The cases are written descriptions of single problems, not transcripts of real conversations, which are longer, less ordered and often involve several problems. Speech errors were simulated with a simple model; real recognition errors on spontaneous speech, regional accents and noisy rooms will differ, and FLEURS read speech is easier than speech about symptoms. Only one open LLM size was evaluated in full. The system is a research prototype and must not be used for medical decisions.
+
+\section{Conclusion}
+On 150 labelled Nepali cases, an open LLM alone was not safe enough for triage, missing a third of development emergencies; simple red-flag rules used as a floor removed most of these errors, but rules written for known phrasings generalized poorly to new ones. Simulated recognition errors at realistic levels doubled under-triage, and zero-shot Whisper is unusable for Nepali, while fine-tuning on a small public corpus brings WER to about 40\%. The triage logic can be made much safer cheaply; better Nepali speech recognition, and evaluation on real speech, are what a safe spoken assistant needs next.
+
+\section*{Data and code availability}
+All code, the case sets with labels, the triage protocol, prompts, per-case predictions of every system and a browser demo are available at \url{https://github.com/subarna007/nepali-voice-triage}.
+
+\begin{thebibliography}{99}\small
+\bibitem{radford2023} Radford A, Kim JW, Xu T, Brockman G, McLeavey C, Sutskever I. Robust speech recognition via large-scale weak supervision. In: ICML 2023. p. 28492--28518.
+\bibitem{rijal2024} Rijal S, Adhikari S, Dahal M, Awale M, Ojha V. Whisper finetuning on Nepali language. arXiv:2411.12587; 2024.
+\bibitem{pandit2026} Pandit A, Khanal Y, Pandey I, Kunwar K, Regmi S. Reward-guided fine-tuning of Whisper for low-resource Nepali speech recognition. In: Proceedings of the Second Workshop on Challenges in Processing South Asian Languages (CHiPSAL 2026). p. 169--175.
+\bibitem{jin2023} Jin Y, Chandra M, Verma G, Hu Y, De Choudhury M, Kumar S. Better to ask in English: cross-lingual evaluation of large language models for healthcare queries. arXiv:2310.13132; 2023.
+\bibitem{semigran2015} Semigran HL, Linder JA, Gidengil C, Mehrotra A. Evaluation of symptom checkers for self diagnosis and triage: audit study. BMJ. 2015;351:h3480.
+\bibitem{masanneck2024} Masanneck L, Schmidt L, Seifert A, K\"olsche T, Huntemann N, Jansen R, et al. Triage performance across large language models, ChatGPT, and untrained doctors in emergency medicine: comparative study. Journal of Medical Internet Research. 2024;26:e53297. doi: 10.2196/53297
+\bibitem{abedin2026} Abedin N, von Beust M, Kutscher N, Meier S, et al. Evaluating human and AI-based triage performance in the emergency department: real-world cohort study. Journal of Medical Internet Research. 2026;28:e91442.
+\bibitem{lee2025} Lee J, Shang T, Baik JY, Duong-Tran D, Yang S. From promising capability to pervasive bias: assessing large language models for emergency department triage. arXiv:2504.16273; 2025.
+\bibitem{zhou2026} Zhou L, Li J. Few-shot large language models for actionable triage categorization of online patient inquiries. arXiv:2605.15680; 2026.
+\bibitem{who_imci} World Health Organization. Integrated Management of Childhood Illness: chart booklet. Geneva: WHO; 2014.
+\bibitem{conneau2023} Conneau A, Ma M, Khanuja S, Zhang Y, Axelrod V, Dalmia S, et al. FLEURS: few-shot learning evaluation of universal representations of speech. In: IEEE Spoken Language Technology Workshop (SLT) 2022. p. 798--805.
+\bibitem{qwen3} Qwen Team. Qwen3 technical report. arXiv:2505.09388; 2025.
+\bibitem{efron1993} Efron B, Tibshirani RJ. An introduction to the bootstrap. Chapman and Hall; 1993.
+\end{thebibliography}
+
+\end{document}

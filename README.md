@@ -63,23 +63,42 @@ Nepali–English code-mixing, romanized Nepali, and "hard" cases with no obvious
 
 ## Results
 
-### Rules only (no LLM)
+Paper: [Dahal 2026, preprint](https://subarnadahal007.com.np/papers/Dahal_2026_nepali_voice_triage.pdf) ·
+Interactive demo: [subarnadahal007.com.np/projects/nepali-voice-triage](https://subarnadahal007.com.np/projects/nepali-voice-triage/)
 
-| Set | Simulated ASR WER | Accuracy | Under-triage | Emergency recall |
+### Triage, no speech errors
+
+| Set | System | Accuracy | Macro-F1 | Under-triage | Emergency recall |
+|---|---|---|---|---|---|
+| Development (120) | Rules only | 0.650 | 0.543 | 0.017 | 0.95 |
+| | Qwen3-8B | 0.767 | 0.773 | 0.158 | 0.65 |
+| | **Qwen3-8B + rules** | **0.867** | **0.868** | **0.058** | **0.95** |
+| Held-out (30) | Rules only | 0.467 | 0.368 | 0.200 | 0.40 |
+| | Qwen3-8B | 0.800 | 0.800 | 0.167 | 0.60 |
+| | **Qwen3-8B + rules** | **0.800** | **0.801** | **0.133** | **0.70** |
+
+- On its own, the LLM misses a third of the development emergencies. The rules, used as a floor, fix most of these without adding over-triage.
+- The rules catch 95% of the emergencies they were written alongside, but only 4 of 10 held-out ones: keyword rules do not generalize to new phrasings.
+
+### Simulated speech errors (development set)
+
+| WER | Rules: emergency recall | Qwen3-8B | Qwen3-8B + rules | Qwen3-8B + rules: under-triage |
 |---|---|---|---|---|
-| Development | 0% | 0.650 | 0.017 | 0.95 |
-| Development | 30% | 0.542 | 0.117 | 0.65 |
-| Held-out | 0% | 0.467 | 0.200 | 0.40 |
+| 0% | 0.95 | 0.65 | 0.95 | 0.058 |
+| 10% | 0.78 | 0.68 | 0.90 | 0.083 |
+| 20% | 0.73 | 0.55 | 0.83 | 0.108 |
+| 30% | 0.65 | 0.53 | 0.75 | 0.133 |
 
-The rules catch almost every emergency in the cases they were written for, but only
-4 of 10 held-out emergencies: keyword rules do not generalize to new phrasings
-(for example, a stroke described as *"हात खुट्टा लुला भयो"* rather than *"चल्दैन"*).
-They also degrade quickly when the transcript contains recognition errors.
+### Whisper on FLEURS Nepali (test, 726 utterances)
 
-### Speech recognition and LLM triage
+| Model | WER | CER |
+|---|---|---|
+| whisper-small, zero-shot | 1.262 | 0.546 |
+| whisper-medium, zero-shot | 1.077 | 0.394 |
+| whisper-large-v3-turbo, zero-shot | 0.888 | 0.290 |
+| **whisper-small, fine-tuned on FLEURS ne** | **0.399** | **0.142** |
 
-*To be added after the Kaggle runs* (`notebooks/01_asr_whisper_nepali.ipynb`,
-`notebooks/02_triage_llm_eval.ipynb`).
+Speech recognition, not the triage model, is the main obstacle. The fine-tuned model's 40% WER on read speech is already above the highest error rate simulated here.
 
 ## Repository layout
 
@@ -93,6 +112,9 @@ app/        Gradio voice demo
 data/       labelled triage cases
 docs/       triage protocol
 notebooks/  experiments run on Kaggle GPUs
+paper/      LaTeX source, figures and PDF of the preprint
+results/    metrics from the runs
+web/        export of rules and results for the browser demo
 tests/      unit tests
 ```
 
