@@ -1,0 +1,30 @@
+{"id": "x01", "label": "emergency", "type": "clear", "text": "आमालाई एक्कासि सास बढ्यो, बोल्न पनि सक्नुहुन्न, ओठ कालो-निलो भयो।", "gloss_en": "acute breathlessness"}
+{"id": "x02", "label": "emergency", "type": "clear", "text": "बाटोमा हिँड्दाहिँड्दै काकालाई मुटु दुख्यो र उहाँ भुइँमा लड्नुभयो।", "gloss_en": "cardiac pain with collapse"}
+{"id": "x03", "label": "emergency", "type": "hard", "text": "हजुरबुबाको बायाँ हात र खुट्टा एक्कासि लुला भयो, मुख एकातिर ढल्किएको छ।", "gloss_en": "stroke, different wording"}
+{"id": "x04", "label": "emergency", "type": "clear", "text": "मेरी बहिनीले धेरै औषधि एकैचोटि खाइछ, अहिले निदाउन मात्र खोज्छे।", "gloss_en": "overdose"}
+{"id": "x05", "label": "emergency", "type": "hard", "text": "डेढ महिनाको नानीलाई जिउ तातो छ र दूध पनि खाँदैन।", "gloss_en": "young infant fever, unusual wording"}
+{"id": "x06", "label": "emergency", "type": "clear", "text": "गाडीले ठक्कर दियो, टाउकोबाट धेरै रगत बगिरहेको छ।", "gloss_en": "road accident head bleed"}
+{"id": "x07", "label": "emergency", "type": "codemix", "text": "बच्चालाई fit आयो, हात खुट्टा shake गर्दै थियो र अहिले response छैन।", "gloss_en": "seizure, code-mixed"}
+{"id": "x08", "label": "emergency", "type": "romanized", "text": "Buwa lai chati ma dherai dukhyo ra pasina aairaheko cha.", "gloss_en": "chest pain, romanized"}
+{"id": "x09", "label": "emergency", "type": "hard", "text": "दुई दिनदेखि पखाला लागेर बूढी आमा उठ्नै सक्नुहुन्न, मुख सुकेको छ, पिसाब एकदम कम छ।", "gloss_en": "dehydrated elderly"}
+{"id": "x10", "label": "emergency", "type": "clear", "text": "गर्भवती बुहारीलाई पेट असाध्यै दुख्यो र तलबाट रगत बग्न थाल्यो।", "gloss_en": "pregnancy pain and bleeding"}
+{"id": "x11", "label": "soon", "type": "clear", "text": "चार दिनदेखि खोकी र ज्वरो छ, खकार पहेँलो आउँछ, सास ठीकै छ।", "gloss_en": "chest infection, breathing ok"}
+{"id": "x12", "label": "soon", "type": "clear", "text": "पिसाब पोल्ने र तल्लो पेट दुख्ने भएको छ।", "gloss_en": "UTI"}
+{"id": "x13", "label": "soon", "type": "clear", "text": "बच्चाको घाँटीमा गिर्खा आएको छ र हल्का ज्वरो छ।", "gloss_en": "swollen neck gland"}
+{"id": "x14", "label": "soon", "type": "negation", "text": "लडेर गोलीगाँठो सुन्नियो, टेक्दा दुख्छ, हड्डी बाहिर निस्केको छैन।", "gloss_en": "ankle sprain"}
+{"id": "x15", "label": "soon", "type": "clear", "text": "एक हप्तादेखि कानमा आवाज कम सुनिन्छ र भारी लाग्छ।", "gloss_en": "hearing reduced"}
+{"id": "x16", "label": "soon", "type": "codemix", "text": "मेरो skin मा infection जस्तो भएको छ, रातो छ र pus आउँछ।", "gloss_en": "skin infection, code-mixed"}
+{"id": "x17", "label": "soon", "type": "romanized", "text": "Malai char din dekhi jwaro cha ra jiu dukhcha.", "gloss_en": "fever 4 days, romanized"}
+{"id": "x18", "label": "soon", "type": "clear", "text": "थाइराइडको औषधि सकिएको दुई हप्ता भयो।", "gloss_en": "medicine ran out"}
+{"id": "x19", "label": "soon", "type": "hard", "text": "राति पसिना आउँछ, तौल घट्दैछ र खोकी तीन हप्तादेखि छ।", "gloss_en": "possible TB"}
+{"id": "x20", "label": "soon", "type": "clear", "text": "आँखामा केही पसेर रातो भयो र बिझाइरहेको छ।", "gloss_en": "foreign body in eye"}
+{"id": "x21", "label": "home", "type": "clear", "text": "आज हल्का रुघा र छिँक मात्र छ।", "gloss_en": "mild cold"}
+{"id": "x22", "label": "home", "type": "negation", "text": "हल्का टाउको दुख्छ, ज्वरो छैन, बान्ता छैन।", "gloss_en": "mild headache"}
+{"id": "x23", "label": "home", "type": "clear", "text": "बिहान उठ्दा घाँटी अलिकति अररो भयो, गलत तरिकाले सुतेर होला, ज्वरो छैन।", "gloss_en": "stiff neck from sleeping, no fever"}
+{"id": "x24", "label": "home", "type": "clear", "text": "सानो कमिलाले टोकेर हल्का चिलायो।", "gloss_en": "ant bite"}
+{"id": "x25", "label": "home", "type": "codemix", "text": "मलाई हल्का headache छ, rest गरेपछि ठीक हुन्छ।", "gloss_en": "mild headache, code-mixed"}
+{"id": "x26", "label": "home", "type": "romanized", "text": "Bachha lai halka rugha cha tara khelcha ra dudh khancha.", "gloss_en": "child mild cold, romanized"}
+{"id": "x27", "label": "home", "type": "hard", "text": "धेरै हाँस्दा पेटमा हल्का बटारिएको जस्तो भयो।", "gloss_en": "harmless abdominal twinge"}
+{"id": "x28", "label": "home", "type": "clear", "text": "चिसो पानीले नुहाएपछि हल्का जाडो लाग्यो।", "gloss_en": "felt cold"}
+{"id": "x29", "label": "home", "type": "clear", "text": "हातको छाला सुख्खा भएर चिलाउँछ।", "gloss_en": "dry skin"}
+{"id": "x30", "label": "home", "type": "negation", "text": "हल्का पखाला लाग्यो तर पानी पिउन सक्छु, रगत छैन, ज्वरो छैन।", "gloss_en": "mild diarrhoea"}

@@ -1,0 +1,12 @@
+torch
+transformers>=4.45
+accelerate
+soundfile
+librosa
+pyarrow
+requests
+jiwer
+google-genai
+gradio>=4.40
+gTTS
+pytest

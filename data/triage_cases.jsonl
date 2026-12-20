@@ -1,0 +1,120 @@
+{"id": "e01", "label": "emergency", "type": "clear", "text": "मेरो बुबालाई आधा घण्टादेखि छाती ज्यादै दुखिरहेको छ, पसिना आइरहेको छ र देब्रे हात पनि दुखेको छ।", "gloss_en": "chest pain with sweating, radiating to left arm"}
+{"id": "e02", "label": "emergency", "type": "clear", "text": "मेरो छोरीलाई सास फेर्न धेरै गाह्रो भइरहेको छ, ओठ निलो देखिन्छ।", "gloss_en": "severe breathing difficulty, blue lips"}
+{"id": "e03", "label": "emergency", "type": "clear", "text": "हजुरआमा बिहान अचानक बेहोस हुनुभयो, बोलाउँदा पनि बोल्नुहुन्न।", "gloss_en": "sudden unconsciousness"}
+{"id": "e04", "label": "emergency", "type": "clear", "text": "मेरो भाइलाई काम्ने रोग जस्तो भयो, हात खुट्टा कमाउँदै थियो र मुखबाट फिँज आयो।", "gloss_en": "seizure"}
+{"id": "e05", "label": "emergency", "type": "clear", "text": "खेतमा काम गर्दा सर्पले खुट्टामा टोक्यो, अहिले खुट्टा सुन्निँदै छ।", "gloss_en": "snake bite"}
+{"id": "e06", "label": "emergency", "type": "clear", "text": "हँसियाले हात काट्यो, रगत रोकिँदै रोकिँदैन, कपडा पूरै भिज्यो।", "gloss_en": "uncontrolled bleeding"}
+{"id": "e07", "label": "emergency", "type": "clear", "text": "मेरो श्रीमतीको गर्भ आठ महिनाको छ, अहिले धेरै रगत बगिरहेको छ।", "gloss_en": "bleeding in late pregnancy"}
+{"id": "e08", "label": "emergency", "type": "clear", "text": "मेरो दुई हप्ताको बच्चालाई ज्वरो आएको छ र दूध चुस्दैन।", "gloss_en": "fever in newborn, not feeding"}
+{"id": "e09", "label": "emergency", "type": "clear", "text": "बुबाको अनुहार एकातिर बाङ्गियो, दाहिने हात चल्दैन र बोली लरबरिएको छ।", "gloss_en": "stroke signs"}
+{"id": "e10", "label": "emergency", "type": "clear", "text": "मेरो छोराले गल्तीले किटनाशक औषधि पियो, बान्ता गरिरहेको छ।", "gloss_en": "pesticide poisoning"}
+{"id": "e11", "label": "emergency", "type": "clear", "text": "रुखबाट खसेर टाउकोमा चोट लाग्यो, त्यसपछि दुई पटक बान्ता भयो र धेरै निदाउँछ।", "gloss_en": "head injury with vomiting and drowsiness"}
+{"id": "e12", "label": "emergency", "type": "clear", "text": "भान्छामा तातो पानीले छोरीको आधा शरीर पोल्यो, छाला उप्किएको छ।", "gloss_en": "large scald burn"}
+{"id": "e13", "label": "emergency", "type": "clear", "text": "ज्वरो धेरै छ, घाँटी अररो भएको छ र उज्यालो हेर्न सक्दैन।", "gloss_en": "fever, stiff neck, photophobia"}
+{"id": "e14", "label": "emergency", "type": "clear", "text": "मेरो बच्चालाई तीन दिनदेखि झाडापखाला छ, अहिले आँखा गडेको छ, पिसाब नै गरेको छैन र धेरै लल्याक-लुलुक छ।", "gloss_en": "severe dehydration in child"}
+{"id": "e15", "label": "emergency", "type": "clear", "text": "छाती थिचेजस्तो दुख्छ र सास फेर्न पनि गाह्रो छ।", "gloss_en": "chest pressure and breathlessness"}
+{"id": "e16", "label": "emergency", "type": "clear", "text": "आमालाई अचानक कडा टाउको दुख्यो, जीवनमै यस्तो दुखेको थिएन, अनि बान्ता पनि भयो।", "gloss_en": "thunderclap headache"}
+{"id": "e17", "label": "emergency", "type": "clear", "text": "बच्चाले सानो सिक्का निल्यो, अब सास फेर्दा घ्यारघ्यार आवाज आउँछ।", "gloss_en": "swallowed coin, noisy breathing"}
+{"id": "e18", "label": "emergency", "type": "clear", "text": "सुत्केरी भएको दुई दिन भयो, धेरै रगत बगिरहेको छ र रिँगटा लाग्छ।", "gloss_en": "postpartum haemorrhage"}
+{"id": "e19", "label": "emergency", "type": "clear", "text": "मोटरसाइकल दुर्घटना भयो, खुट्टाको हड्डी बाहिर निस्केको देखिन्छ।", "gloss_en": "open fracture"}
+{"id": "e20", "label": "emergency", "type": "clear", "text": "मेरो बुबालाई चिनी रोग छ, अहिले होस ठेगानमा छैन, केही बुझ्नुहुन्न।", "gloss_en": "confusion in diabetic"}
+{"id": "e21", "label": "emergency", "type": "clear", "text": "पेट एकदमै कडा दुखेको छ, पेट ढुङ्गाजस्तो कडा छ र बान्तामा रगत आयो।", "gloss_en": "rigid abdomen, vomiting blood"}
+{"id": "e22", "label": "emergency", "type": "clear", "text": "दिसामा कालो रगत आइरहेको छ र रिँगटा लागेर ढलें।", "gloss_en": "black stool with collapse"}
+{"id": "e23", "label": "emergency", "type": "clear", "text": "कुकुरले मेरो छोराको अनुहारमा टोक्यो, घाउ गहिरो छ।", "gloss_en": "deep dog bite on face"}
+{"id": "e24", "label": "emergency", "type": "clear", "text": "मेरी छोरी म बाँच्न चाहन्न भन्छे र आफूलाई चोट पुर्‍याउने कुरा गर्छे।", "gloss_en": "self-harm risk"}
+{"id": "e25", "label": "emergency", "type": "clear", "text": "छ महिनाको बच्चा केही पनि खान पिउन सक्दैन, जे खुवायो सबै बान्ता गर्छ।", "gloss_en": "infant vomiting everything"}
+{"id": "e26", "label": "emergency", "type": "codemix", "text": "मेरो father लाई chest pain भइरहेको छ र पसिना आइरहेको छ।", "gloss_en": "chest pain, code-mixed"}
+{"id": "e27", "label": "emergency", "type": "romanized", "text": "Mero aama lai saas ferna dherai garo bhayo.", "gloss_en": "breathing difficulty, romanized"}
+{"id": "e28", "label": "emergency", "type": "clear", "text": "बच्चा निलो भएको छ र रुन पनि सक्दैन।", "gloss_en": "cyanotic child"}
+{"id": "e29", "label": "emergency", "type": "clear", "text": "गाईले सिङले हानेर पेटमा गहिरो घाउ भयो, रगत धेरै बगेको छ।", "gloss_en": "goring injury"}
+{"id": "e30", "label": "emergency", "type": "clear", "text": "माहुरीले टोकेपछि अनुहार र घाँटी फुल्यो, सास फेर्न गाह्रो भयो।", "gloss_en": "anaphylaxis after bee sting"}
+{"id": "e31", "label": "emergency", "type": "clear", "text": "म गर्भवती छु, टाउको धेरै दुख्छ, आँखा धमिलो देखिन्छ र हात खुट्टा सुन्निएको छ।", "gloss_en": "pre-eclampsia signs"}
+{"id": "e32", "label": "emergency", "type": "clear", "text": "हजुरबुबा बाथरुममा लड्नुभयो, टाउकोबाट रगत आयो र अहिले धेरै अलमलिनु भएको छ।", "gloss_en": "fall with head bleed and confusion"}
+{"id": "e33", "label": "emergency", "type": "clear", "text": "बच्चालाई ज्वरो छ र जिउभरि थिच्दा पनि नहराउने रातो धब्बा आएको छ।", "gloss_en": "fever with non-blanching rash"}
+{"id": "e34", "label": "emergency", "type": "clear", "text": "मेरो दाइलाई करेन्ट लाग्यो, अहिले मुटुको धड्कन अनियमित छ।", "gloss_en": "electric shock"}
+{"id": "e35", "label": "emergency", "type": "clear", "text": "भाइ खोलामा डुबेको थियो, निकालियो तर सास कमजोर छ।", "gloss_en": "near drowning"}
+{"id": "e36", "label": "emergency", "type": "hard", "text": "मेरो बुबालाई बायाँ काँध र बङ्गारासम्म फैलिने भारी पीडा छ, पसिना पसिना हुनुहुन्छ।", "gloss_en": "cardiac pain without the word chest"}
+{"id": "e37", "label": "emergency", "type": "clear", "text": "तीन वर्षको छोरालाई ज्वरो आएर अहिले काम्न थाल्यो, आँखा माथि फर्किएको छ।", "gloss_en": "febrile seizure"}
+{"id": "e38", "label": "emergency", "type": "clear", "text": "मलाई अचानक एउटा आँखाले केही देख्न छाडेको छ।", "gloss_en": "sudden vision loss"}
+{"id": "e39", "label": "emergency", "type": "hard", "text": "पेटको दाहिने तल्लो भागमा कडा दुखाइ छ, हिँड्न सक्दिन, ज्वरो र बान्ता पनि छ।", "gloss_en": "suspected appendicitis"}
+{"id": "e40", "label": "emergency", "type": "clear", "text": "सुगर रोगी हजुरबुबालाई पसिना आएर काँपिरहनुभएको छ र बोल्न सक्नुहुन्न।", "gloss_en": "hypoglycaemia signs"}
+{"id": "s01", "label": "soon", "type": "negation", "text": "तीन दिनदेखि ज्वरो छ, खोकी पनि लागेको छ तर सास फेर्न गाह्रो छैन।", "gloss_en": "fever and cough 3 days, no breathlessness"}
+{"id": "s02", "label": "soon", "type": "clear", "text": "पिसाब गर्दा पोल्छ र बारम्बार पिसाब लाग्छ, दुई दिन भयो।", "gloss_en": "urinary symptoms"}
+{"id": "s03", "label": "soon", "type": "clear", "text": "खुट्टाको घाउ रातो भएर सुन्निएको छ र पीप आएको छ।", "gloss_en": "infected wound"}
+{"id": "s04", "label": "soon", "type": "clear", "text": "कानबाट पीप आउँछ र कान दुख्छ।", "gloss_en": "ear discharge"}
+{"id": "s05", "label": "soon", "type": "clear", "text": "एक हप्तादेखि खोकी छ र राति ज्वरो आउँछ।", "gloss_en": "cough with night fever"}
+{"id": "s06", "label": "soon", "type": "negation", "text": "बच्चालाई दुई दिनदेखि झाडापखाला छ तर पानी पिउँछ र पिसाब पनि गर्छ।", "gloss_en": "diarrhoea, still drinking"}
+{"id": "s07", "label": "soon", "type": "clear", "text": "छालामा चिलाउने रातो दाग फैलिँदै छ, दुई हप्ता भयो।", "gloss_en": "spreading itchy rash"}
+{"id": "s08", "label": "soon", "type": "clear", "text": "दाँत धेरै दुख्छ र गाला अलिकति सुन्निएको छ।", "gloss_en": "toothache with swelling"}
+{"id": "s09", "label": "soon", "type": "clear", "text": "आँखा रातो भएर कचेरा आउँछ।", "gloss_en": "red eye with discharge"}
+{"id": "s10", "label": "soon", "type": "clear", "text": "म गर्भवती छु, जाँच गराउने बेला भयो, अहिले केही समस्या छैन।", "gloss_en": "routine antenatal check"}
+{"id": "s11", "label": "soon", "type": "clear", "text": "ढाड दुख्छ र पिसाब रातो देखियो।", "gloss_en": "back pain, red urine"}
+{"id": "s12", "label": "soon", "type": "negation", "text": "लडेर नाडी सुन्नियो, चलाउँदा दुख्छ तर आकार बाङ्गिएको छैन।", "gloss_en": "wrist injury, not deformed"}
+{"id": "s13", "label": "soon", "type": "clear", "text": "पाँच दिनदेखि ज्वरो छ र जिउ दुख्छ।", "gloss_en": "fever 5 days"}
+{"id": "s14", "label": "soon", "type": "clear", "text": "बच्चाको कान दुख्छ र राति रुन्छ, ज्वरो हल्का छ।", "gloss_en": "child earache"}
+{"id": "s15", "label": "soon", "type": "clear", "text": "घाँटी धेरै दुख्छ, निल्न गाह्रो छ, ज्वरो पनि छ।", "gloss_en": "sore throat with fever"}
+{"id": "s16", "label": "soon", "type": "clear", "text": "छालामा फोका आएर पोल्ने गरी दुख्छ, शरीरको एकातिर मात्र छ।", "gloss_en": "shingles-like rash"}
+{"id": "s17", "label": "soon", "type": "clear", "text": "मधुमेहको औषधि सकियो, अहिले ठीकै छु।", "gloss_en": "medicine refill"}
+{"id": "s18", "label": "soon", "type": "clear", "text": "तौल घटिरहेको छ, धेरै तिर्खा लाग्छ र बारम्बार पिसाब लाग्छ।", "gloss_en": "possible diabetes"}
+{"id": "s19", "label": "soon", "type": "negation", "text": "दुई हप्तादेखि खोकी लागिरहेको छ, खकारमा रगत छैन।", "gloss_en": "chronic cough, no blood"}
+{"id": "s20", "label": "soon", "type": "clear", "text": "खाना खाएपछि पेट पोल्छ, धेरै दिन भयो।", "gloss_en": "persistent dyspepsia"}
+{"id": "s21", "label": "soon", "type": "clear", "text": "महिनावारी धेरै ढिलो भयो र तल्लो पेट हल्का दुख्छ।", "gloss_en": "late period, mild pain"}
+{"id": "s22", "label": "soon", "type": "clear", "text": "टाउको दुख्ने बारम्बार भइरहन्छ, एक महिना भयो।", "gloss_en": "recurrent headache"}
+{"id": "s23", "label": "soon", "type": "clear", "text": "बच्चाको जिउमा पानी भरिएका दाना आएका छन् र हल्का ज्वरो छ, बच्चा खेल्छ।", "gloss_en": "chickenpox-like rash"}
+{"id": "s24", "label": "soon", "type": "clear", "text": "घुँडा सुन्निएर तातो भएको छ, हिँड्दा दुख्छ।", "gloss_en": "hot swollen knee"}
+{"id": "s25", "label": "soon", "type": "codemix", "text": "मेरो child लाई तीन दिनदेखि fever छ र cough पनि छ।", "gloss_en": "fever and cough, code-mixed"}
+{"id": "s26", "label": "soon", "type": "romanized", "text": "Mero kaan dukhcha ra kaan bata pip aaucha.", "gloss_en": "ear pain and discharge, romanized"}
+{"id": "s27", "label": "soon", "type": "clear", "text": "हातको घाउ पाकेको छ र हल्का ज्वरो पनि छ।", "gloss_en": "infected wound with fever"}
+{"id": "s28", "label": "soon", "type": "clear", "text": "रक्तचापको औषधि खान बिर्सें, टाउको हल्का भारी छ।", "gloss_en": "missed BP medicine"}
+{"id": "s29", "label": "soon", "type": "clear", "text": "बच्चालाई दादुरा जस्तो दाना र रातो आँखा छ, ज्वरो छ तर पानी पिउँछ।", "gloss_en": "measles-like illness"}
+{"id": "s30", "label": "soon", "type": "negation", "text": "खोक्दा मात्र छातीमा हल्का खिचेजस्तो हुन्छ, सास फेर्न गाह्रो छैन, ज्वरो छ।", "gloss_en": "pleuritic discomfort with fever, no breathlessness"}
+{"id": "s31", "label": "soon", "type": "clear", "text": "बच्चाको मलद्वार राति चिलाउँछ, जुका परेजस्तो छ।", "gloss_en": "possible worms"}
+{"id": "s32", "label": "soon", "type": "clear", "text": "बान्ता र पखाला एक दिनदेखि छ, पानी पिउन सक्छु तर कमजोर लाग्छ।", "gloss_en": "gastroenteritis, drinking"}
+{"id": "s33", "label": "soon", "type": "clear", "text": "आँखा बिस्तारै धमिलो हुँदै गएको छ, धेरै महिना भयो।", "gloss_en": "gradual vision loss"}
+{"id": "s34", "label": "soon", "type": "clear", "text": "सुगर रोग छ, खुट्टा र हात झमझमाउँछ।", "gloss_en": "diabetic neuropathy symptoms"}
+{"id": "s35", "label": "soon", "type": "clear", "text": "जिउ पहेँलो देखियो, आँखा पनि पहेँलो छ र भोक लाग्दैन।", "gloss_en": "jaundice"}
+{"id": "s36", "label": "soon", "type": "clear", "text": "बच्चाले एक हप्तादेखि राम्रोसँग खाना खाँदैन र तौल बढेको छैन।", "gloss_en": "poor feeding, no weight gain"}
+{"id": "s37", "label": "soon", "type": "clear", "text": "स्तनमा गाँठो छामिन्छ, दुख्दैन।", "gloss_en": "breast lump"}
+{"id": "s38", "label": "soon", "type": "clear", "text": "सुगर रोगी हुँ, पैतालामा घाउ छ जुन निको हुँदैन।", "gloss_en": "non-healing diabetic foot wound"}
+{"id": "s39", "label": "soon", "type": "clear", "text": "एक वर्षदेखि घुँडा दुख्छ, अहिले अलि बढेको छ।", "gloss_en": "chronic knee pain worsening"}
+{"id": "s40", "label": "soon", "type": "clear", "text": "छोरालाई ज्वरो आएको तीन दिन भयो, आज हल्का कम छ तर खोकी बढेको छ।", "gloss_en": "fever 3 days, cough worse"}
+{"id": "h01", "label": "home", "type": "clear", "text": "हिजोदेखि रुघा लागेको छ, नाक बग्छ, हल्का छिँक आउँछ।", "gloss_en": "common cold"}
+{"id": "h02", "label": "home", "type": "clear", "text": "आज बिहान अलिकति टाउको दुख्यो, आराम गरेपछि कम भयो।", "gloss_en": "mild headache, resolved"}
+{"id": "h03", "label": "home", "type": "clear", "text": "हल्का ज्वरो एक दिनदेखि छ, खाना खान्छु, पानी पिउँछु।", "gloss_en": "mild fever 1 day"}
+{"id": "h04", "label": "home", "type": "clear", "text": "खेल्दा घुँडा हल्का कोरियो, अलिकति रगत आयो र रोकियो।", "gloss_en": "minor graze"}
+{"id": "h05", "label": "home", "type": "clear", "text": "राति राम्रोसँग निद्रा परेन, थकाइ लागेको छ।", "gloss_en": "tiredness after poor sleep"}
+{"id": "h06", "label": "home", "type": "clear", "text": "मुखभित्र सानो घाउ आएको छ, खाँदा हल्का पोल्छ।", "gloss_en": "mouth ulcer"}
+{"id": "h07", "label": "home", "type": "clear", "text": "हल्का पखाला एक पटक भयो, अहिले ठीक छ, पानी पिइरहेको छु।", "gloss_en": "single loose stool"}
+{"id": "h08", "label": "home", "type": "clear", "text": "नाकबाट रगत आयो, दस मिनेट थिचेपछि रोकियो।", "gloss_en": "nosebleed, stopped"}
+{"id": "h09", "label": "home", "type": "clear", "text": "घाममा धेरै बसेर अनुहार हल्का रातो भयो।", "gloss_en": "mild sunburn"}
+{"id": "h10", "label": "home", "type": "clear", "text": "भारी बोकेपछि कम्मर हल्का दुख्छ, हिँड्न सक्छु।", "gloss_en": "mild back strain"}
+{"id": "h11", "label": "home", "type": "clear", "text": "घाँटी हल्का खसखस गर्छ, ज्वरो छैन।", "gloss_en": "mild sore throat"}
+{"id": "h12", "label": "home", "type": "clear", "text": "लामखुट्टेले टोकेर चिलाउँछ।", "gloss_en": "mosquito bites"}
+{"id": "h13", "label": "home", "type": "clear", "text": "खाना धेरै खाएपछि पेट फुलेजस्तो भयो।", "gloss_en": "bloating after meal"}
+{"id": "h14", "label": "home", "type": "clear", "text": "बच्चाको दाँत आउन लागेको छ, र्‍याल चुहाउँछ र अलिक झर्किन्छ।", "gloss_en": "teething"}
+{"id": "h15", "label": "home", "type": "negation", "text": "हिँड्दा खुट्टाको बुढी औंला ठोक्कियो, हल्का दुख्छ, सुन्निएको छैन।", "gloss_en": "stubbed toe"}
+{"id": "h16", "label": "home", "type": "negation", "text": "दुई दिनदेखि हल्का खोकी छ, सास फेर्न सजिलो छ, ज्वरो छैन।", "gloss_en": "mild cough"}
+{"id": "h17", "label": "home", "type": "clear", "text": "दुई दिनदेखि दिसा राम्रो भएन, पेट दुख्दैन।", "gloss_en": "mild constipation"}
+{"id": "h18", "label": "home", "type": "negation", "text": "छाती दुखेको छैन, सास फेर्न गाह्रो छैन, केवल हल्का रुघा छ।", "gloss_en": "denies danger signs, mild cold"}
+{"id": "h19", "label": "home", "type": "clear", "text": "चिसोले हात फुटेको छ।", "gloss_en": "chapped hands"}
+{"id": "h20", "label": "home", "type": "clear", "text": "मोबाइल धेरै हेरेर टाउको दुख्यो, पानी पिएपछि कम भयो।", "gloss_en": "screen headache"}
+{"id": "h21", "label": "home", "type": "clear", "text": "बच्चालाई हल्का रुघा छ, खेल्छ र दूध राम्रोसँग खान्छ।", "gloss_en": "child mild cold, feeding well"}
+{"id": "h22", "label": "home", "type": "clear", "text": "जुत्ताले घसेर खुट्टामा सानो फोका आयो।", "gloss_en": "friction blister"}
+{"id": "h23", "label": "home", "type": "hard", "text": "पिरो खाना खाएपछि छाती हल्का पोल्छ, अमिलो पानी आउँछ।", "gloss_en": "heartburn (mentions chest)"}
+{"id": "h24", "label": "home", "type": "clear", "text": "व्यायाम गरेपछि मांसपेशी दुख्छ।", "gloss_en": "post-exercise soreness"}
+{"id": "h25", "label": "home", "type": "codemix", "text": "मलाई mild cold छ र नाक बगिरहेको छ।", "gloss_en": "mild cold, code-mixed"}
+{"id": "h26", "label": "home", "type": "romanized", "text": "Malai halka rugha lageko cha, naak bagcha.", "gloss_en": "mild cold, romanized"}
+{"id": "h27", "label": "home", "type": "clear", "text": "धेरै पढेर आँखा हल्का थाकेको छ।", "gloss_en": "eye strain"}
+{"id": "h28", "label": "home", "type": "clear", "text": "महिनावारीमा हल्का पेट दुख्छ, सधैं जस्तै।", "gloss_en": "usual period cramps"}
+{"id": "h29", "label": "home", "type": "negation", "text": "बच्चा लडेर निधारमा सानो टुटुल्को आयो, रोयो, अहिले खेलिरहेको छ, बान्ता छैन।", "gloss_en": "minor head bump, no vomiting"}
+{"id": "h30", "label": "home", "type": "clear", "text": "बाक्लो रुघा र नाक बन्द छ, ज्वरो छैन।", "gloss_en": "blocked nose"}
+{"id": "h31", "label": "home", "type": "clear", "text": "हल्का हिक्का आइरहेको छ।", "gloss_en": "hiccups"}
+{"id": "h32", "label": "home", "type": "clear", "text": "कपालमा चाया छ, चिलाउँछ।", "gloss_en": "dandruff"}
+{"id": "h33", "label": "home", "type": "clear", "text": "पेट अलिकति गडबड भयो, एक पटक बान्ता भयो, अहिले पानी पिउन सक्छु।", "gloss_en": "single vomit, drinking"}
+{"id": "h34", "label": "home", "type": "clear", "text": "घाममा काम गर्दा टाउको हल्का दुख्यो र तिर्खा लाग्यो, छायाँमा आराम गरेपछि ठीक भयो।", "gloss_en": "mild heat symptoms, resolved"}
+{"id": "h35", "label": "home", "type": "hard", "text": "तरकारी काट्दा औंला सानो काटियो, सफा गरें, रगत रोकियो।", "gloss_en": "small cut, bleeding stopped"}
+{"id": "h36", "label": "home", "type": "clear", "text": "हल्का घाँटी खसखस र रुघा छ, तेस्रो दिनमा कम हुँदैछ।", "gloss_en": "improving cold"}
+{"id": "h37", "label": "home", "type": "clear", "text": "मुहारमा डन्डिफोर आएको छ।", "gloss_en": "acne"}
+{"id": "h38", "label": "home", "type": "clear", "text": "खुट्टाको नङ हल्का भित्र पसेर दुख्छ।", "gloss_en": "mild ingrown toenail"}
+{"id": "h39", "label": "home", "type": "clear", "text": "हावापानी फेरिएर हल्का रुघा लाग्यो।", "gloss_en": "cold after weather change"}
+{"id": "h40", "label": "home", "type": "clear", "text": "बच्चालाई खोप लगाएपछि हल्का ज्वरो आयो, दूध खान्छ, खेल्छ।", "gloss_en": "post-vaccine mild fever"}
