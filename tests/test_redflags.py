@@ -24,6 +24,14 @@ def test_young_infant_fever():
     assert "young_infant_fever" not in detect("मेरो तीन महिनाको बच्चालाई ज्वरो आएको छ")
 
 
+def test_young_infant_fever_respects_two_month_limit():
+    fever = "बच्चालाई ज्वरो आएको छ"
+    for age in ("१० दिनको", "६ हप्ताको", "८ हप्ताको", "एक महिनाको", "डेढ महिनाको"):
+        assert "young_infant_fever" in detect(f"मेरो {age} {fever}"), age
+    for age in ("१० हप्ताको", "९० दिनको", "दुई महिनाको", "साढे दुई महिनाको", "अढाई महिनाको"):
+        assert "young_infant_fever" not in detect(f"मेरो {age} {fever}"), age
+
+
 def test_rules_only_raise_urgency():
     assert combine("home", "emergency") == "emergency"
     assert combine("soon", None) == "soon"
