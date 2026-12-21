@@ -62,7 +62,8 @@ def parse_json_reply(raw):
         except json.JSONDecodeError:
             data = {}
     urgency = str(data.get("urgency", "")).strip().lower()
-    if urgency not in VALID:
+    valid_json = urgency in VALID
+    if not valid_json:
         # fall back to a keyword in the raw text, else mark as unparsed
         found = [lv for lv in ("emergency", "soon", "home") if lv in raw.lower()]
         urgency = found[0] if found else None
@@ -73,7 +74,7 @@ def parse_json_reply(raw):
         "advice_ne": data.get("advice_ne", ""),
         "follow_up_ne": data.get("follow_up_ne") or None,
         "raw": raw,
-        "parsed": bool(match) and urgency is not None,
+        "parsed": valid_json,  # False when the urgency came from the keyword fallback
     }
 
 
