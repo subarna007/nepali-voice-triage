@@ -26,7 +26,13 @@ NEGATIONS = ("छैन", "छैनन्", "छैनौं", "होइन", 
 NUMBER_WORDS = {
     "एक": 1, "दुई": 2, "तीन": 3, "तिन": 3, "चार": 4, "पाँच": 5,
     "छ": 6, "सात": 7, "आठ": 8, "नौ": 9, "दश": 10, "दस": 10,
+    "डेढ": 1.5, "अढाई": 2.5,
 }
+
+# Rough length of each age unit in days, and the "young infant" cut-off
+# (under 2 months) used for the fever rule.
+AGE_UNIT_DAYS = {"दिन": 1, "हप्ता": 7, "महिना": 30}
+YOUNG_INFANT_MAX_DAYS = 60
 
 
 @dataclass(frozen=True)
@@ -131,12 +137,15 @@ def _young_infant_with_fever(text):
     """Fever in a baby under 2 months is a danger sign."""
     if "ज्वरो" not in text and "fever" not in text and "jwaro" not in text:
         return False
-    for m in re.finditer(r"(\d+|[^\s\d]+)\s*(दिन|हप्ता|महिना)(को|का)\s*(बच्चा|शिशु|छोरा|छोरी|नानी)", text):
-        num_raw, unit = m.group(1), m.group(2)
+    pattern = r"(साढे\s+)?(\d+|[^\s\d]+)\s*(दिन|हप्ता|महिना)(को|का)\s*(बच्चा|शिशु|छोरा|छोरी|नानी)"
+    for m in re.finditer(pattern, text):
+        half, num_raw, unit = m.group(1), m.group(2), m.group(3)
         num = int(num_raw) if num_raw.isdigit() else NUMBER_WORDS.get(num_raw)
         if num is None:
             continue
-        if unit in ("दिन", "हप्ता") or (unit == "महिना" and num < 2):
+        if half:  # "साढे दुई" = 2.5
+            num += 0.5
+        if num * AGE_UNIT_DAYS[unit] < YOUNG_INFANT_MAX_DAYS:
             return True
     return False
 
