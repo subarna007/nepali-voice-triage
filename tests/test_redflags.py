@@ -44,6 +44,14 @@ def test_parse_json_reply():
     assert parse_json_reply("garbage")["urgency"] is None
 
 
+def test_keyword_fallback_is_not_marked_parsed():
+    broken = parse_json_reply('{"urgency": "home", bad json}')
+    assert broken["urgency"] == "home" and not broken["parsed"]
+    bad_level = parse_json_reply('{"urgency": "urgent", "reason_en": "go to emergency"}')
+    assert bad_level["urgency"] == "emergency" and not bad_level["parsed"]
+    assert not parse_json_reply("emergency, I think")["parsed"]
+
+
 def test_noise_is_deterministic():
     t = "मेरो छोरीलाई सास फेर्न धेरै गाह्रो भइरहेको छ"
     assert add_asr_noise(t, 0.3, seed=1) == add_asr_noise(t, 0.3, seed=1)
